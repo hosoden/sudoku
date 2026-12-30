@@ -34,10 +34,12 @@ can also generate and download replacement JSON pools.
 
 ## GitHub Pages
 
-1. Push the repository to GitHub with the `main` branch. The workflow enables
-   GitHub Pages and deploys the site automatically.
-2. If repository or organization policy prevents automatic enablement, choose
-   **GitHub Actions** in **Settings → Pages**, then rerun the workflow.
+1. In **Settings → Pages**, choose **GitHub Actions** as the build and
+   deployment source. This one-time setting cannot be enabled by the
+   repository's default `GITHUB_TOKEN`.
+2. Push to `main`; the workflow runs tests, builds the site, and deploys it. If
+   the first run already failed before Pages was enabled, rerun it from
+   **Actions → Deploy Sudoku to GitHub Pages**.
 3. Open the Pages URL shown in the successful workflow deployment.
 
 The Vite build uses relative asset paths, so the app also works at the
