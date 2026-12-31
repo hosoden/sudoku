@@ -774,7 +774,7 @@ export class SudokuApp {
       );
       button.querySelector("small")!.textContent = complete
         ? "完了"
-        : `残り ${9 - count}`;
+        : `残${9 - count}`;
     }
 
     const noteButton = this.element<HTMLButtonElement>(
@@ -928,6 +928,21 @@ function createAppMarkup(): string {
           <p class="sudoku-status" id="game-status" role="status" aria-live="polite"></p>
         </section>
 
+        <section
+          class="sudoku-card sudoku-panel sudoku-number-panel"
+          aria-labelledby="number-panel-title"
+        >
+          <h2 id="number-panel-title">数字</h2>
+          <div class="sudoku-number-pad" aria-label="数字入力">
+            ${
+    Array.from({ length: 9 }, (_, index) => {
+      const digit = index + 1;
+      return `<button type="button" class="sudoku-number" data-number="${digit}" disabled aria-label="${digit}"><span>${digit}</span><small>残9</small></button>`;
+    }).join("")
+  }
+          </div>
+        </section>
+
         <aside class="sudoku-sidebar" aria-label="ゲーム操作">
           <section class="sudoku-card sudoku-panel">
             <h2>操作</h2>
@@ -943,18 +958,6 @@ function createAppMarkup(): string {
                 <input id="auto-remove-notes" type="checkbox" checked />
                 確定数字のメモを自動削除
               </label>
-            </div>
-          </section>
-
-          <section class="sudoku-card sudoku-panel">
-            <h2>数字</h2>
-            <div class="sudoku-number-pad" aria-label="数字入力">
-              ${
-    Array.from({ length: 9 }, (_, index) => {
-      const digit = index + 1;
-      return `<button type="button" class="sudoku-number" data-number="${digit}" disabled aria-label="${digit}"><span>${digit}</span><small>残り 9</small></button>`;
-    }).join("")
-  }
             </div>
           </section>
 
